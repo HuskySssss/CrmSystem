@@ -1,5 +1,5 @@
 package crm.model;
-
+import crm.utils.*;
 public class Lead {
     private int id;
     private int contactId;
@@ -7,7 +7,11 @@ public class Lead {
     private String source;
     private String createdAt;
 
+    private static final DateUtils dateUtils = new DateUtils();
     public Lead(int id, int contactId, Status status, String source, String createdAt) {
+        if(!dateUtils.isValidDateTime(createdAt)){
+            throw new IllegalArgumentException("Некорректный формат даты: " + createdAt + ". Ожидается: YYYY-MM-DD HH:mm");
+        }
         this.id = id;
         this.contactId = contactId;
         this.status = status;
@@ -27,6 +31,9 @@ public class Lead {
         this.source = source;
     }
     public void setCreatedAt(String createdAt){
+        if(!dateUtils.isValidDateTime(createdAt)){
+            throw new IllegalArgumentException("Некорректный формат даты: " + createdAt + ". Ожидается: YYYY-MM-DD HH:mm");
+        }
         this.createdAt = createdAt;
     }
     public int getId(){
